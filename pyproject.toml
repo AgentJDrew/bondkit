@@ -1,0 +1,91 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bondkit"
+version = "0.1.0"
+description = "A typed, tested fixed-income analytics library: bond pricing, day-count conventions, duration/convexity, and yield-curve bootstrapping."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Andrew Lazzeroni", email = "andrewlazz8@gmail.com" },
+]
+keywords = [
+    "fixed-income",
+    "bonds",
+    "quantitative-finance",
+    "yield-curve",
+    "duration",
+    "convexity",
+    "day-count",
+    "bootstrapping",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+# Optional interactive dashboard (app/dashboard.py). Deliberately kept out
+# of core `dependencies` -- the library itself stays numpy+scipy only, so
+# installing bondkit for analytics work never pulls in a UI framework.
+app = [
+    "streamlit>=1.35",
+    "plotly>=5.20",
+]
+
+[project.urls]
+Homepage = "https://github.com/AgentJDrew/bondkit"
+Repository = "https://github.com/AgentJDrew/bondkit"
+Issues = "https://github.com/AgentJDrew/bondkit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bondkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/bondkit"]
+
+# scipy ships no py.typed marker / type stubs compatible with the 3.10
+# floor bondkit supports (scipy-stubs itself requires 3.12+ syntax), so
+# its import is untyped from mypy's perspective; every *bondkit* symbol
+# stays under `strict = true` and is fully annotated regardless.
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true

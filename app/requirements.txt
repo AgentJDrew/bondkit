@@ -1,0 +1,12 @@
+# Requirements for running the bondkit dashboard (app/dashboard.py),
+# e.g. on Streamlit Community Cloud, which installs from this file rather
+# than from pyproject.toml extras.
+#
+# bondkit itself (the core library) is installed from the repository root
+# in editable mode; streamlit and plotly are the dashboard-only additions
+# (mirrors the `app` extra in pyproject.toml -- kept as a separate file
+# since Streamlit Community Cloud's default deploy flow looks for
+# requirements.txt).
+-e ..
+streamlit>=1.35
+plotly>=5.20
